@@ -34,6 +34,52 @@
                             </li>
                         </ol>
                     </fieldset>
+                    <fieldset class="rows">
+                        <legend>[% T.t('show_me') | html %]: [% T.t('cfg_widgets') | html %]</legend>
+                        <ol>
+                            <li>
+                                <label for="widget_holds">[% T.t('w_holds') | html %]:</label>
+                                <input type="checkbox" id="widget_holds" name="widget_holds" value="1" [% IF widget_holds %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_transfers">[% T.t('w_transfers') | html %]:</label>
+                                <input type="checkbox" id="widget_transfers" name="widget_transfers" value="1" [% IF widget_transfers %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_overdues">[% T.t('w_overdues') | html %]:</label>
+                                <input type="checkbox" id="widget_overdues" name="widget_overdues" value="1" [% IF widget_overdues %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_trend">[% T.t('w_trend') | html %]:</label>
+                                <input type="checkbox" id="widget_trend" name="widget_trend" value="1" [% IF widget_trend %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_hours">[% T.t('w_hours') | html %]:</label>
+                                <input type="checkbox" id="widget_hours" name="widget_hours" value="1" [% IF widget_hours %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_top_titles">[% T.t('w_top_titles') | html %]:</label>
+                                <input type="checkbox" id="widget_top_titles" name="widget_top_titles" value="1" [% IF widget_top_titles %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_collection">[% T.t('w_collection') | html %]:</label>
+                                <input type="checkbox" id="widget_collection" name="widget_collection" value="1" [% IF widget_collection %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_patrons">[% T.t('w_patrons') | html %]:</label>
+                                <input type="checkbox" id="widget_patrons" name="widget_patrons" value="1" [% IF widget_patrons %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="widget_queues">[% T.t('w_queues') | html %]:</label>
+                                <input type="checkbox" id="widget_queues" name="widget_queues" value="1" [% IF widget_queues %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="school_year_start">[% T.t('cfg_school_year') | html %]:</label>
+                                <input type="text" id="school_year_start" name="school_year_start" size="5" maxlength="5" pattern="\d{1,2}-\d{1,2}" value="[% school_year_start | html %]" />
+                                <div class="hint">[% T.t('cfg_school_year_hint', { default => '08-01' }) | html %]</div>
+                            </li>
+                        </ol>
+                    </fieldset>
                     <fieldset class="action">
                         <input type="submit" class="btn btn-primary" value="[% T.t('cfg_save') | html %]" />
                         <a class="cancel" href="/cgi-bin/koha/plugins/plugins-home.pl">[% T.t('cfg_cancel') | html %]</a>

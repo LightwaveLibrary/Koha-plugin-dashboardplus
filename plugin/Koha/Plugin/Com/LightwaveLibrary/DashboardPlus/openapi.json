@@ -3,8 +3,12 @@
     "get": {
       "x-mojo-to": "Com::LightwaveLibrary::DashboardPlus::Controller#circulation_today",
       "operationId": "dashboardplusCirculationToday",
-      "tags": ["dashboardplus"],
-      "produces": ["application/json"],
+      "tags": [
+        "dashboardplus"
+      ],
+      "produces": [
+        "application/json"
+      ],
       "responses": {
         "200": {
           "description": "Today's circulation counts per library",
@@ -16,24 +20,110 @@
                 "items": {
                   "type": "object",
                   "properties": {
-                    "library_id": { "type": "string" },
-                    "name": { "type": "string" },
-                    "checkouts": { "type": "integer" },
-                    "renewals": { "type": "integer" },
-                    "checkins": { "type": "integer" },
-                    "total": { "type": "integer" }
+                    "library_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "checkouts": {
+                      "type": "integer"
+                    },
+                    "renewals": {
+                      "type": "integer"
+                    },
+                    "checkins": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
                   }
                 }
               }
             }
           }
         },
-        "401": { "description": "Authentication required", "schema": { "type": "object" } },
-        "403": { "description": "Access forbidden", "schema": { "type": "object" } },
-        "500": { "description": "Internal error", "schema": { "type": "object" } }
+        "401": {
+          "description": "Authentication required",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "403": {
+          "description": "Access forbidden",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "500": {
+          "description": "Internal error",
+          "schema": {
+            "type": "object"
+          }
+        }
       },
       "x-koha-authorization": {
-        "permissions": { "catalogue": "1" }
+        "permissions": {
+          "catalogue": "1"
+        }
+      }
+    }
+  },
+  "/extras": {
+    "get": {
+      "x-mojo-to": "Com::LightwaveLibrary::DashboardPlus::Controller#extras",
+      "operationId": "dashboardplusExtras",
+      "tags": [
+        "dashboardplus"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "responses": {
+        "200": {
+          "description": "The numbers for the Show me pop-up, one entry per enabled widget",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "libraries": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "school_year_start": {
+                "type": "string"
+              },
+              "widgets": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "401": {
+          "description": "Authentication required",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "403": {
+          "description": "Access forbidden",
+          "schema": {
+            "type": "object"
+          }
+        },
+        "500": {
+          "description": "Internal error",
+          "schema": {
+            "type": "object"
+          }
+        }
+      },
+      "x-koha-authorization": {
+        "permissions": {
+          "catalogue": "1"
+        }
       }
     }
   }

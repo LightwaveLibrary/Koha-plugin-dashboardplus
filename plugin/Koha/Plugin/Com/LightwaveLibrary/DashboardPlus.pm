@@ -11,8 +11,9 @@ use C4::Context;
 use JSON qw( decode_json );
 
 use Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::I18N;
+use Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats;
 
-our $VERSION         = '0.1.0';
+our $VERSION         = '0.2.0';
 our $MINIMUM_VERSION = '24.05.00.000';
 
 our $metadata = {
@@ -29,7 +30,9 @@ our $metadata = {
 my %DEFAULTS = (
     enabled         => 1,
     title           => '',    # empty: the translated "Daily Statistics"
-    refresh_seconds => 60,
+    refresh_seconds   => 60,
+    school_year_start => '08-01',    # MM-DD
+    ( map { ( "widget_$_" => 1 ) } @Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats::WIDGETS ),
 );
 
 sub new {
@@ -63,6 +66,12 @@ sub setting {
     return defined $value ? $value : $DEFAULTS{$key};
 }
 
+# The "Show me" widgets that are turned on, in display order.
+sub enabled_widgets {
+    my ($self) = @_;
+    return [ grep { $self->setting("widget_$_") } @Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats::WIDGETS ];
+}
+
 sub configure {
     my ( $self, $args ) = @_;
     my $cgi = $self->{cgi};
@@ -72,11 +81,25 @@ sub configure {
         $refresh = $DEFAULTS{refresh_seconds} unless $refresh =~ /^\d+$/;
         $refresh = 15 if $refresh < 15;
 
+        my $school_year = $cgi->param('school_year_start') // '';
+        $school_year =~ s/\s+//g;
+        $school_year = $DEFAULTS{school_year_start}
+            unless $school_year =~ /^(\d{1,2})-(\d{1,2})$/ && $1 >= 1 && $1 <= 12 && $2 >= 1 && $2 <= 31;
+        $school_year = sprintf '%02d-%02d', split /-/, $school_year;
+
+        my $title = scalar( $cgi->param('title') ) // '';
+        $title =~ s/^\s+|\s+$//g;
+
         $self->store_data(
             {
-                enabled         => $cgi->param('enabled') ? 1 : 0,
-                title           => scalar( $cgi->param('title') ) // $DEFAULTS{title},
-                refresh_seconds => $refresh,
+                enabled           => $cgi->param('enabled') ? 1 : 0,
+                title             => $title,
+                refresh_seconds   => $refresh,
+                school_year_start => $school_year,
+                (
+                    map { ( "widget_$_" => $cgi->param("widget_$_") ? 1 : 0 ) }
+                        @Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats::WIDGETS
+                ),
             }
         );
         $self->go_home();
@@ -116,6 +139,7 @@ sub intranet_js {
             title           => $self->setting('title'),
             refresh_seconds => 0 + $self->setting('refresh_seconds'),
             api             => '/api/v1/contrib/' . $self->api_namespace,
+            widgets         => $self->enabled_widgets,
             i18n            => _catalogues(),
         }
     );
