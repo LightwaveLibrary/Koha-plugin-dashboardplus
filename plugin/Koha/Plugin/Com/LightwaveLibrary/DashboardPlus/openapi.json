@@ -82,7 +82,7 @@
       ],
       "responses": {
         "200": {
-          "description": "The numbers for the Show me pop-up, one entry per enabled widget",
+          "description": "The numbers for the More Details pop-up, one entry per enabled widget",
           "schema": {
             "type": "object",
             "properties": {
