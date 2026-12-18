@@ -4,7 +4,7 @@
  * section at the bottom of the main menu and never touches News or anything
  * else on the page. Text comes from the staff member's Koha language.
  *
- * Under the circulation table a "Show me" button opens a pop-up with the other
+ * Under the circulation table a "More Details" button opens a pop-up with the other
  * statistics. Hovering (or clicking, or tapping) the button opens it; the X, Esc,
  * a click outside, or moving the mouse off both the button and the pop-up closes it.
  */
@@ -114,7 +114,7 @@
       T('last_updated', { time: new Date().toLocaleString(LANG.tag) });
   }
 
-  // ------------------------------------------------------------ "Show me" pop-up
+  // ------------------------------------------------------------ "More Details" pop-up
 
   var popup, showMe, closeTimer, extras, extrasAt = 0, loadingExtras = false;
 

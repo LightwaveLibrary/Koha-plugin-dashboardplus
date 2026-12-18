@@ -58,7 +58,7 @@ sub circulation_today {
 
 =head2 extras
 
-The numbers for the "Show me" pop-up: every widget turned on in the plugin's
+The numbers for the "More Details" pop-up: every widget turned on in the plugin's
 settings. A widget whose query fails comes back as { error => 1 } so the rest
 still show.
 

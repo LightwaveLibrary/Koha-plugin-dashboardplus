@@ -10,7 +10,7 @@ Built for Koha 26.11; requires 24.05 or later.
 - **Today's Circulation (Live):** checkouts, renewals and checkins per library for today,
   refreshed automatically while the page is open.
 
-Under it, a **Show me** button opens a pop-up with more, so the main page stays short. Hover over
+Under it, a **More Details** button opens a pop-up with more, so the main page stays short. Hover over
 the button (or click or tap it) to open the pop-up; close it with the X, Esc, a click outside, or
 by moving the mouse off it. Each part can be turned off on the Configure page:
 

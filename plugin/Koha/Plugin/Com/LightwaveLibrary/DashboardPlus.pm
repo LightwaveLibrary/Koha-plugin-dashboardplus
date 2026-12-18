@@ -13,7 +13,7 @@ use JSON qw( decode_json );
 use Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::I18N;
 use Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats;
 
-our $VERSION         = '0.2.0';
+our $VERSION         = '0.2.1';
 our $MINIMUM_VERSION = '24.05.00.000';
 
 our $metadata = {
@@ -66,7 +66,7 @@ sub setting {
     return defined $value ? $value : $DEFAULTS{$key};
 }
 
-# The "Show me" widgets that are turned on, in display order.
+# The "More Details" widgets that are turned on, in display order.
 sub enabled_widgets {
     my ($self) = @_;
     return [ grep { $self->setting("widget_$_") } @Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats::WIDGETS ];

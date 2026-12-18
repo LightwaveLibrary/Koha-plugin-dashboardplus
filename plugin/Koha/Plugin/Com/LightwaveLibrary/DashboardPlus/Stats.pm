@@ -1,6 +1,6 @@
 package Koha::Plugin::Com::LightwaveLibrary::DashboardPlus::Stats;
 
-# The numbers behind the "Show me" pop-up. Every function takes a DBI handle and
+# The numbers behind the "More Details" pop-up. Every function takes a DBI handle and
 # returns plain data; nothing here writes to the database.
 #
 # Per-library results are hashrefs keyed by library code (branchcode), so the
