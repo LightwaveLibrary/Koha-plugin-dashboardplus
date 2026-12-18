@@ -1,0 +1,17 @@
+name: test
+on: [push, pull_request]
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Refresh the package lists first: the runner image's can point at files the mirror has replaced.
+      - run: sudo apt-get update -q && sudo apt-get install -y libjson-perl
+      - run: cd plugin && prove -I. -It/lib t/
+      - run: node --check plugin/Koha/Plugin/Com/LightwaveLibrary/DashboardPlus/js/dashboard.js
+      - run: python3 -m json.tool plugin/Koha/Plugin/Com/LightwaveLibrary/DashboardPlus/openapi.json > /dev/null
+      - run: cd plugin && ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kpz
+          path: dist/*.kpz
