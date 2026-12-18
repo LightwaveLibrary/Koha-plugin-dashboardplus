@@ -1,0 +1,47 @@
+[% USE raw %]
+[% INCLUDE 'doc-head-open.inc' %]
+<title>[% T.t('cfg_title') | html %] &rsaquo; Plugins &rsaquo; Koha</title>
+[% INCLUDE 'doc-head-close.inc' %]
+</head>
+<body id="plugins_dashboardplus_configure" class="plugins">
+[% INCLUDE 'header.inc' %]
+
+<div class="main container-fluid">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <main>
+                <h1>[% T.t('cfg_title') | html %]</h1>
+                <form method="post" action="/cgi-bin/koha/plugins/run.pl">
+                    [% INCLUDE 'csrf-token.inc' %]
+                    <input type="hidden" name="class" value="[% CLASS | html %]" />
+                    <input type="hidden" name="method" value="[% METHOD | html %]" />
+                    <input type="hidden" name="op" value="cud-save" />
+                    <fieldset class="rows">
+                        <ol>
+                            <li>
+                                <label for="enabled">[% T.t('cfg_enabled') | html %]:</label>
+                                <input type="checkbox" id="enabled" name="enabled" value="1" [% IF enabled %]checked="checked"[% END %] />
+                            </li>
+                            <li>
+                                <label for="title">[% T.t('cfg_heading') | html %]:</label>
+                                <input type="text" id="title" name="title" size="40" value="[% title | html %]" placeholder="[% T.t('section_title') | html %]" />
+                                <div class="hint">[% T.t('cfg_heading_hint', { default => T.t('section_title') }) | html %]</div>
+                            </li>
+                            <li>
+                                <label for="refresh_seconds">[% T.t('cfg_refresh') | html %]:</label>
+                                <input type="number" id="refresh_seconds" name="refresh_seconds" min="15" value="[% refresh_seconds | html %]" />
+                                <div class="hint">[% T.t('cfg_refresh_hint', { min => 15 }) | html %]</div>
+                            </li>
+                        </ol>
+                    </fieldset>
+                    <fieldset class="action">
+                        <input type="submit" class="btn btn-primary" value="[% T.t('cfg_save') | html %]" />
+                        <a class="cancel" href="/cgi-bin/koha/plugins/plugins-home.pl">[% T.t('cfg_cancel') | html %]</a>
+                    </fieldset>
+                </form>
+            </main>
+        </div>
+    </div>
+</div>
+
+[% INCLUDE 'intranet-bottom.inc' %]
